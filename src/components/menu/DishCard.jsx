@@ -1,11 +1,29 @@
+"use client";
+
+import { motion } from "motion/react";
+import Image from "next/image";
 import "./DishCard.css";
 
 export default function DishCard({ dish }) {
   return (
-    <article className="dish-card">
+    <motion.article
+      className="dish-card"
+      initial={{ opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{
+        duration: 0.65,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+    >
       <div className="dish-card-image">
         {dish.image?.asset?.url ? (
-          <img src={dish.image.asset.url} alt={dish.image.alt || dish.name} />
+          <Image
+            src={dish.image.asset.url}
+            alt={dish.image.alt || dish.name}
+            fill
+            sizes="(max-width: 600px) 50vw, (max-width: 1024px) 50vw, 25vw"
+          />
         ) : (
           <div className="dish-card-placeholder">Photo à venir</div>
         )}
@@ -15,13 +33,9 @@ export default function DishCard({ dish }) {
         <div className="dish-card-heading">
           <h3>{dish.name}</h3>
 
-          {dish.price != null && <span>{dish.price.toFixed(2)} €</span>}
+          <span>CELESTE</span>
         </div>
-
-        {dish.description && (
-          <p className="dish-card-description">{dish.description}</p>
-        )}
       </div>
-    </article>
+    </motion.article>
   );
 }

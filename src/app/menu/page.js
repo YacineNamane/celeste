@@ -17,7 +17,7 @@ export default async function MenuPage() {
     <main className="menu-page">
       <header className="menu-header">
         <p className="menu-eyebrow">L'univers culinaire CÉLESTE</p>
-        <h1>Notre carte</h1>
+        <h1>Nos Plats</h1>
         <p className="menu-intro">
           Une cuisine inspirée par les saisons, le goût des bons produits et le
           plaisir de recevoir.
