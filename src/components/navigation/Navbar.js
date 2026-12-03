@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { AnimatePresence } from "motion/react";
 
@@ -12,6 +13,9 @@ import NavigationCloseButton from "./NavigationCloseButton";
 import styles from "./Navbar.module.css";
 
 export default function Navbar() {
+  const pathname = usePathname();
+  const isHomePage = pathname === "/";
+
   const [activePanel, setActivePanel] = useState(null);
   const [panelPosition, setPanelPosition] = useState(null);
 
@@ -44,7 +48,9 @@ export default function Navbar() {
 
   return (
     <>
-      <header className={styles.header}>
+      <header
+        className={`${styles.header} ${isHomePage ? styles.headerOnHero : ""}`}
+      >
         <Link href="/" className={styles.logo}>
           CÉLESTE
         </Link>

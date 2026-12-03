@@ -1,0 +1,163 @@
+.button {
+  --button-accent: var(--color-reservation);
+
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 27px;
+  overflow: hidden;
+
+  border: 1px solid color-mix(in srgb, var(--button-accent) 48%, transparent);
+
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--button-accent) 4%, transparent);
+
+  color: var(--button-accent);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+
+  cursor: pointer;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 2px 8px rgba(52, 59, 85, 0.025);
+
+  transition:
+    color 500ms ease,
+    border-color 500ms ease,
+    background 500ms ease,
+    box-shadow 500ms ease,
+    transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.label {
+  position: relative;
+  z-index: 2;
+  transition: color 500ms ease;
+}
+
+.curtain {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+
+  overflow: hidden;
+
+  background: linear-gradient(112deg, #343b55 0%, #41445f 52%, #343b55 100%);
+
+  transform: scaleX(0);
+  transform-origin: right center;
+
+  transition: transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reflection {
+  position: absolute;
+  top: -50%;
+  bottom: -50%;
+  left: 0;
+  width: 22%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.025),
+    rgba(255, 255, 255, 0.14),
+    rgba(255, 255, 255, 0.025),
+    transparent
+  );
+
+  transform: translateX(-150%) skewX(-20deg);
+  opacity: 0;
+}
+
+.button:hover,
+.button:focus-visible {
+  color: var(--color-background);
+  border-color: var(--button-accent);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 5px 16px rgba(52, 59, 85, 0.12);
+}
+
+.button:hover .curtain,
+.button:focus-visible .curtain {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.button:hover .reflection,
+.button:focus-visible .reflection {
+  animation: reflectionSweep 1100ms ease-out 1;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+}
+
+.button:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 4px;
+}
+
+.button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.button:disabled .curtain {
+  display: none;
+}
+
+@keyframes reflectionSweep {
+  0% {
+    transform: translateX(-150%) skewX(-20deg);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateX(650%) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .button {
+    min-height: 48px;
+    padding: 0 21px;
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .label,
+  .curtain {
+    transition: none;
+  }
+
+  .button:hover .reflection,
+  .button:focus-visible .reflection {
+    animation: none;
+  }
+}

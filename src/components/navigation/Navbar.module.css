@@ -9,6 +9,13 @@
   padding: 24px 32px;
 }
 
+.headerOnHero {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: #f8f6f1;
+}
+
 .nav {
   display: flex;
   align-items: center;
@@ -17,10 +24,9 @@
 
 .logo {
   font-size: 30px;
-  font-weight: 400;
+  font-weight: 900;
   letter-spacing: -1.5px;
   font-family: var(--font-beausite), serif;
-  font-weight: 900;
 }
 
 .navLink {

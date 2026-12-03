@@ -3,10 +3,21 @@
 :root {
   --color-background: #f8f6f1;
   --color-foreground: #24231f;
+
   --color-primary: #34483b;
   --color-secondary: #b69b72;
   --color-muted: #77756f;
   --color-border: #e5e0d6;
+
+  --color-home: #102c28;
+  --color-menu: #34483b;
+  --color-contact: #563b32;
+  --color-reservation: #343b55;
+
+  --color-home-overlay: rgba(16, 44, 40, 0.48);
+  --color-menu-overlay: rgba(52, 72, 59, 0.48);
+  --color-contact-overlay: rgba(86, 59, 50, 0.48);
+  --color-reservation-overlay: rgba(52, 59, 85, 0.48);
 }
 
 @theme inline {
@@ -20,8 +31,6 @@
   --font-sans: var(--font-beausite);
   --font-heading: var(--font-beausite);
 }
-
-/* RESET */
 
 * {
   box-sizing: border-box;

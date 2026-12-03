@@ -1,0 +1,186 @@
+.hero {
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  background: #171814;
+  color: #f8f6f1;
+}
+
+.video {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+}
+
+.videoBlurLayer {
+  position: absolute;
+  inset: -25px;
+  overflow: hidden;
+}
+
+.videoElement {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.04);
+}
+
+.videoOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 17, 14, 0.2) 0%,
+    rgba(15, 17, 14, 0.28) 45%,
+    rgba(15, 17, 14, 0.48) 100%
+  );
+  pointer-events: none;
+}
+
+.transitionOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: #11120f;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(90%, 900px);
+  padding: 100px 20px 70px;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 22px;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.32em;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-beausite), serif;
+  font-size: clamp(64px, 12vw, 150px);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 0.95;
+}
+
+.subtitle {
+  margin: 28px 0 0;
+  font-size: clamp(13px, 1.4vw, 16px);
+  font-weight: 300;
+  letter-spacing: 0.08em;
+}
+
+.scrollIndicator {
+  position: absolute;
+  z-index: 4;
+  bottom: 30px;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+  transform: translateX(-50%);
+}
+
+.scrollLine {
+  display: block;
+  width: 1px;
+  height: 30px;
+  background: currentColor;
+  transform-origin: top;
+}
+
+.socials {
+  position: absolute;
+  z-index: 4;
+  right: 38px;
+  bottom: 36px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.socials a {
+  color: inherit;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.8;
+  transition: opacity 250ms ease;
+}
+
+.socials a:hover {
+  opacity: 0.45;
+}
+
+@media (max-width: 640px) {
+  .eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.22em;
+  }
+
+  .title {
+    font-size: clamp(58px, 16vw, 100px);
+  }
+
+  .subtitle {
+    max-width: 280px;
+    line-height: 1.7;
+  }
+
+  .scrollIndicator {
+    bottom: 22px;
+    left: 24px;
+    align-items: flex-start;
+    transform: none;
+    font-size: 8px;
+  }
+
+  .socials {
+    right: 20px;
+    bottom: 28px;
+    gap: 13px;
+  }
+
+  .socials a {
+    font-size: 8px;
+    letter-spacing: 0.06em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .socials a {
+    transition: none;
+  }
+}
