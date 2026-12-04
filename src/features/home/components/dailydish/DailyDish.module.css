@@ -8,7 +8,7 @@
   min-height: 100svh;
   padding: 90px 8%;
   overflow: hidden;
-  background: var(--color-background);
+  background: var(--home-page-background);
   color: var(--color-foreground);
 }
 
@@ -33,6 +33,33 @@
 
 .image {
   object-fit: cover;
+}
+
+.imageLens {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  width: 168px;
+  height: 168px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.452);
+  border-radius: 50%;
+  box-shadow:
+    0 4px 18px rgba(0, 0, 0, 0.16),
+    inset 0 0 0 1px rgba(36, 35, 31, 0.08);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: opacity 180ms ease;
+  will-change: left, top, opacity;
+}
+
+.imageLensImage {
+  position: absolute;
+  max-width: none;
+  object-fit: cover;
+  pointer-events: none;
 }
 
 .details {
@@ -76,6 +103,7 @@
 .titleWord {
   display: block;
 }
+
 .titleAccent {
   color: var(--color-reservation);
 }
@@ -96,14 +124,6 @@
   font-weight: 300;
   line-height: 1.9;
   overflow-wrap: anywhere;
-}
-
-.imageReveal {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  transform-origin: center;
-  will-change: transform;
 }
 
 .instagramButton {
@@ -164,11 +184,19 @@
   .instagramButton {
     margin-top: 25px;
   }
+
+  .imageLens {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .imageWrapper,
   .details {
     will-change: auto;
+  }
+
+  .imageLens {
+    transition: none;
   }
 }

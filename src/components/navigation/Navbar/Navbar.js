@@ -6,9 +6,9 @@ import Link from "next/link";
 import { AnimatePresence } from "motion/react";
 
 import { navigationItems } from "@/data/navigation";
-import NavigationCurtain from "./NavigationCurtain";
-import NavigationOverlay from "./NavigationOverlay";
-import NavigationCloseButton from "./NavigationCloseButton";
+import NavigationCurtain from "../NavigationCurtain/NavigationCurtain";
+import NavigationOverlay from "../NavigationOverlay/NavigationOverlay";
+import NavigationCloseButton from "../NavigationCloseButton/NavigationCloseButton";
 
 import styles from "./Navbar.module.css";
 

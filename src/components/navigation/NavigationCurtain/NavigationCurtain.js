@@ -2,8 +2,8 @@
 
 import { motion } from "motion/react";
 import styles from "./NavigationCurtain.module.css";
-import NavigationLinks from "./NavigationLinks";
-import NavigationSearch from "./NavigationSearch";
+import NavigationLinks from "../NavigationLinks/NavigationLinks";
+import NavigationSearch from "../NavigationSearch/NavigationSearch";
 
 const curtainTransition = {
   duration: 0.8,

@@ -1,14 +1,23 @@
-import Hero from "@/components/home/Hero";
-import DailyDish from "@/components/home/DailyDish";
+import Hero from "@/features/home/components/hero/Hero";
+import DailyDish from "@/features/home/components/dailydish/DailyDish";
+import LatestCreations from "@/features/home/components/Latestcreations/LatestCreations";
 import getLatestPost from "@/lib/instagram/getLatestPost";
+import { sanityClient } from "@/sanity/client";
+import { DISHES_QUERY } from "@/sanity/queries/dishes";
 
 export default async function Home() {
-  const post = await getLatestPost();
+  const [post, dishes] = await Promise.all([
+    getLatestPost(),
+    sanityClient.fetch(DISHES_QUERY),
+  ]);
+
+  const latestDishes = dishes.slice(0, 4);
 
   return (
     <main>
       <Hero />
       <DailyDish post={post} />
+      <LatestCreations dishes={latestDishes} />
     </main>
   );
 }

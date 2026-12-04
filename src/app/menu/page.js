@@ -1,6 +1,6 @@
 import { sanityClient } from "@/sanity/client";
 import { DISHES_QUERY } from "@/sanity/queries/dishes";
-import DishGallery from "@/components/menu/DishGallery";
+import DishGallery from "@/features/menu/components/DishGallery/DishGallery";
 import "./menu.css";
 
 export const metadata = {
