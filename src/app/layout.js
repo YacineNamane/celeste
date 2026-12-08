@@ -1,5 +1,7 @@
 import Navbar from "@/components/navigation/Navbar/Navbar";
+import SmoothScroll from "@/components/providers/SmoothScroll";
 import { beausite } from "@/styles/fonts";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 
 export const metadata = {
@@ -13,8 +15,9 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="fr" className={beausite.variable} data-scroll-behavior="smooth">
+    <html lang="fr" className={beausite.variable}>
       <body>
+        <SmoothScroll />
         <Navbar />
         {children}
       </body>

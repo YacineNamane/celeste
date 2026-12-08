@@ -6,11 +6,11 @@
   --home-page-background: color-mix(
     in srgb,
     var(--color-background) calc(100% - var(--home-background-progress)),
-    var(--color-reservation) var(--home-background-progress)
+    var(--color-component) var(--home-background-progress)
   );
   --color-background: #f8f6f1;
   --color-foreground: #24231f;
-
+  --color-component: #490909;
   --color-primary: #34483b;
   --color-secondary: #b69b72;
   --color-muted: #77756f;
@@ -44,7 +44,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
 }
 
 body {

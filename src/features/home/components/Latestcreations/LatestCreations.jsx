@@ -42,21 +42,19 @@ const cardVariants = {
   },
 };
 
-const TRANSITION_END = 0.3;
-
 export default function LatestCreations({ dishes = [] }) {
   const sectionRef = useRef(null);
   const shouldReduceMotion = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
-    offset: ["start end", "end start"],
+    offset: ["start 55%", "start 45%"],
   });
 
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 15,
-    damping: 45,
-    mass: 1.8,
+    stiffness: 200,
+    damping: 32,
+    mass: 0.2,
   });
 
   useEffect(() => {
@@ -70,7 +68,7 @@ export default function LatestCreations({ dishes = [] }) {
 
     const progress = shouldReduceMotion
       ? 0
-      : Math.min(1, Math.max(0, smoothProgress.get() / TRANSITION_END));
+      : Math.min(1, Math.max(0, smoothProgress.get()));
 
     root.style.setProperty("--home-background-progress", `${progress * 100}%`);
 
@@ -90,7 +88,7 @@ export default function LatestCreations({ dishes = [] }) {
   useMotionValueEvent(smoothProgress, "change", (value) => {
     if (shouldReduceMotion) return;
 
-    const progress = Math.min(1, Math.max(0, value / TRANSITION_END));
+    const progress = Math.min(1, Math.max(0, value));
 
     document.documentElement.style.setProperty(
       "--home-background-progress",
@@ -105,16 +103,86 @@ export default function LatestCreations({ dishes = [] }) {
       <div className={styles.container}>
         <motion.header
           className={styles.header}
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial="hidden"
+          whileInView="visible"
           viewport={{ once: true, amount: 0.3 }}
-          transition={{
-            duration: shouldReduceMotion ? 0 : 1.1,
-            ease: [0.22, 1, 0.36, 1],
-          }}
         >
-          <p className={styles.eyebrow}>LA CARTE CÉLESTE</p>
-          <h2 className={styles.title}>Dernières créations</h2>
+          <p className={styles.eyebrow}>
+            <span className={styles.wordMask}>
+              <motion.span
+                className={styles.wordReveal}
+                variants={{
+                  hidden: { y: "-100%" },
+                  visible: {
+                    y: "0%",
+                    transition: {
+                      duration: 1,
+                      ease: [0.22, 1, 0.36, 1],
+                    },
+                  },
+                }}
+              >
+                NOTRE
+              </motion.span>
+            </span>{" "}
+            <span className={styles.wordMask}>
+              <motion.span
+                className={styles.wordReveal}
+                variants={{
+                  hidden: { y: "100%" },
+                  visible: {
+                    y: "0%",
+                    transition: {
+                      duration: 1,
+                      delay: 0.12,
+                      ease: [0.22, 1, 0.36, 1],
+                    },
+                  },
+                }}
+              >
+                CARTE
+              </motion.span>
+            </span>
+          </p>
+
+          <h2 className={styles.title}>
+            <span className={styles.wordMask}>
+              <motion.span
+                className={styles.wordReveal}
+                variants={{
+                  hidden: { y: "100%" },
+                  visible: {
+                    y: "0%",
+                    transition: {
+                      duration: 1,
+                      delay: 0.2,
+                      ease: [0.22, 1, 0.36, 1],
+                    },
+                  },
+                }}
+              >
+                Dernières
+              </motion.span>
+            </span>{" "}
+            <span className={styles.wordMask}>
+              <motion.span
+                className={styles.wordReveal}
+                variants={{
+                  hidden: { y: "-100%" },
+                  visible: {
+                    y: "0%",
+                    transition: {
+                      duration: 1,
+                      delay: 0.32,
+                      ease: [0.22, 1, 0.36, 1],
+                    },
+                  },
+                }}
+              >
+                Créations
+              </motion.span>
+            </span>
+          </h2>
         </motion.header>
 
         <motion.div
@@ -136,6 +204,7 @@ export default function LatestCreations({ dishes = [] }) {
                     src={dish.image.asset.url}
                     alt={dish.image.alt || dish.name}
                     fill
+                    unoptimized
                     sizes="(max-width: 640px) 85vw, (max-width: 1024px) 45vw, 25vw"
                     className={styles.image}
                   />
@@ -146,19 +215,11 @@ export default function LatestCreations({ dishes = [] }) {
                 <div className={styles.cardHeading}>
                   <h3>{dish.name}</h3>
                   {typeof dish.price === "number" && (
-                    <span>
-                      {dish.price.toLocaleString("fr-FR", {
-                        minimumFractionDigits: 2,
-                        maximumFractionDigits: 2,
-                      })}{" "}
-                      €
-                    </span>
+                    <p className={styles.category}>
+                      {categoryLabels[dish.category] || ""}
+                    </p>
                   )}
                 </div>
-
-                <p className={styles.category}>
-                  {categoryLabels[dish.category] || ""}
-                </p>
               </div>
             </motion.article>
           ))}

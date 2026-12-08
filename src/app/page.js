@@ -11,7 +11,7 @@ export default async function Home() {
     sanityClient.fetch(DISHES_QUERY),
   ]);
 
-  const latestDishes = dishes.slice(0, 4);
+  const latestDishes = dishes.slice(0, 3);
 
   return (
     <main>

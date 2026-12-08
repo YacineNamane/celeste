@@ -63,11 +63,13 @@
 }
 
 .details {
-  display: flex;
+  will-change: transform;
   flex-direction: column;
   align-items: flex-start;
+  justify-content: space-between;
   max-width: 460px;
-  will-change: transform;
+  height: 95%;
+  display: flex;
 }
 
 .eyebrow {

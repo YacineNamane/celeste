@@ -10,7 +10,7 @@
   padding: 0 27px;
   overflow: hidden;
 
-  border: 1px solid color-mix(in srgb, var(--button-accent) 48%, transparent);
+  border: 1px solid color-mix(in srgb, #898d9b91 48%, transparent);
 
   border-radius: 2px;
   background: color-mix(in srgb, var(--button-accent) 4%, transparent);
@@ -82,7 +82,7 @@
 
 .button:hover,
 .button:focus-visible {
-  color: var(--color-background);
+  color: var(--color-secondary);
   border-color: var(--button-accent);
 
   box-shadow:
