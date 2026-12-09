@@ -2,6 +2,7 @@ import Hero from "@/features/home/components/hero/Hero";
 import DailyDish from "@/features/home/components/dailydish/DailyDish";
 import LatestCreations from "@/features/home/components/Latestcreations/LatestCreations";
 import getLatestPost from "@/lib/instagram/getLatestPost";
+import OurHouses from "@/features/home/components/ourhouses/OurHouses";
 import { sanityClient } from "@/sanity/client";
 import { DISHES_QUERY } from "@/sanity/queries/dishes";
 
@@ -18,6 +19,7 @@ export default async function Home() {
       <Hero />
       <DailyDish post={post} />
       <LatestCreations dishes={latestDishes} />
+      <OurHouses />
     </main>
   );
 }
