@@ -95,7 +95,7 @@
 .scrollIndicator {
   position: absolute;
   z-index: 4;
-  bottom: 30px;
+  bottom: 0px;
   left: 50%;
   display: flex;
   flex-direction: column;
@@ -113,11 +113,22 @@
 }
 
 .scrollLine {
+  position: relative;
   display: block;
-  width: 1px;
-  height: 30px;
-  background: currentColor;
+  width: 3px;
+  height: 42px;
+  overflow: visible;
   transform-origin: top;
+  background: linear-gradient(
+    to bottom,
+    rgba(248, 246, 241, 1) 0%,
+    rgba(248, 246, 241, 0.8) 22%,
+    rgba(248, 246, 241, 0.35) 65%,
+    rgba(248, 246, 241, 0) 100%
+  );
+  border-radius: 50%;
+  filter: drop-shadow(0 0 3px rgba(248, 246, 241, 0.65))
+    drop-shadow(0 0 8px rgba(248, 246, 241, 0.25));
 }
 
 .socials {

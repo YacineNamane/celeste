@@ -138,7 +138,8 @@
 .houseHeading span {
   margin: 0;
   font-size: 12px;
-  font-weight: 400;
+  color: var(--color-secondary);
+  font-weight: 600;
 }
 
 .houseHeading span {
