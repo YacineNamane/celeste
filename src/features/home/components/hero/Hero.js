@@ -86,7 +86,6 @@ export default function Hero() {
         transition={{ delay: 1.2, duration: 0.8 }}
         aria-label="Défiler vers la suite du site"
       >
-        <span>SCROLL TO DISCOVER</span>
         <motion.span
           className={styles.scrollLine}
           animate={shouldReduceMotion ? {} : { scaleY: [1, 0.45, 1] }}

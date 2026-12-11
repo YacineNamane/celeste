@@ -8,7 +8,7 @@ const listVariants = {
   hidden: {},
   visible: {
     transition: {
-      delayChildren: 0,
+      delayChildren: 0.8,
       staggerChildren: 0.12,
     },
   },
@@ -23,7 +23,7 @@ const itemVariants = {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.75,
+      duration: 0.85,
       ease: [0.22, 1, 0.36, 1],
     },
   },
