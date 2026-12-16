@@ -5,6 +5,7 @@ import getLatestPost from "@/lib/instagram/getLatestPost";
 import OurHouses from "@/features/home/components/ourhouses/OurHouses";
 import ReservationExperience from "@/features/home/components/reservationexperience/ReservationExperience";
 import Team from "@/features/home/components/team/Team";
+import Newsletter from "@/features/home/components/newsletter/Newsletter";
 import { sanityClient } from "@/sanity/client";
 import { DISHES_QUERY } from "@/sanity/queries/dishes";
 
@@ -23,7 +24,8 @@ export default async function Home() {
       <LatestCreations dishes={latestDishes} />
       <OurHouses />
       <ReservationExperience />
-      <Team />
+      <Team ze />
+      <Newsletter />
     </main>
   );
 }
