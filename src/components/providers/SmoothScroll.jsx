@@ -15,6 +15,7 @@ export default function SmoothScroll() {
       lerp: 0.12,
       smoothWheel: true,
       syncTouch: false,
+      allowNestedScroll: true,
     });
 
     let rafId;

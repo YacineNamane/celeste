@@ -1,0 +1,111 @@
+.calendar {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 8px);
+  left: 0;
+  width: min(100%, 310px);
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  background: var(--color-background);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+  transform-origin: top;
+}
+
+.header {
+  display: flex;
+  min-height: 30px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.header p {
+  margin: 0;
+  font-size: 0.95rem;
+  text-align: center;
+  text-transform: capitalize;
+}
+
+.header button {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-foreground);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.header button:hover:not(:disabled) {
+  color: var(--color-secondary);
+}
+
+.header button:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.weekday {
+  display: grid;
+  min-height: 32px;
+  place-items: center;
+  color: var(--color-muted);
+  font-size: 0.75rem;
+}
+
+.days {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.days button {
+  display: grid;
+  min-height: 34px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-foreground);
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.days button:hover:not(:disabled) {
+  outline: 1px solid var(--color-secondary);
+  outline-offset: -1px;
+}
+
+.days button:disabled {
+  color: var(--color-muted);
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.days button.selected {
+  background: var(--color-component);
+  color: var(--color-background);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header button,
+  .days button {
+    transition: none;
+  }
+}

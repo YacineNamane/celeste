@@ -1,0 +1,248 @@
+.backdrop {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  overflow: hidden;
+  background: rgba(15, 13, 12, 0.72);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.modal {
+  position: relative;
+  display: block;
+  width: min(100%, 620px);
+  max-height: 88svh;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  background: var(--color-background);
+  color: var(--color-foreground);
+
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.modal::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.scrollbarTrack {
+  position: absolute;
+  top: 6svh;
+  bottom: 6svh;
+  right: max(calc((100% - 620px) / 2 + 7px), 7px);
+  z-index: 5;
+  width: 2px;
+  opacity: 0;
+  background: transparent;
+  pointer-events: none;
+}
+
+.scrollbarThumb {
+  background: var(--color-secondary);
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: none;
+  width: 3px;
+  min-height: 28px;
+  position: absolute;
+  top: 0px;
+  left: 5px;
+}
+
+.scrollbarThumb:active {
+  cursor: grabbing;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 30px 34px 24px;
+  background: var(--color-background);
+}
+
+.eyebrow {
+  margin: 0 0 9px;
+  color: var(--color-secondary);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
+  font-weight: 400;
+}
+
+.closeButton {
+  position: relative;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  margin-top: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.closeButton span {
+  position: absolute;
+  top: 16px;
+  left: 7px;
+  width: 20px;
+  height: 1px;
+  background: var(--color-foreground);
+}
+
+.closeButton span:first-child {
+  transform: rotate(45deg);
+}
+
+.closeButton span:last-child {
+  transform: rotate(-45deg);
+}
+
+.body {
+  padding: 28px 34px 34px;
+  overflow: visible;
+}
+
+.state {
+  display: grid;
+  justify-items: center;
+  padding: 70px 10px;
+  text-align: center;
+}
+
+.state h3,
+.confirmation h3 {
+  margin: 25px 0 10px;
+  font-size: 1.7rem;
+  font-weight: 400;
+}
+
+.state p,
+.confirmationText {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.loader {
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--color-border);
+  border-top-color: var(--color-secondary);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+.confirmation {
+  text-align: center;
+}
+
+.confirmationEyebrow {
+  margin: 0;
+  color: var(--color-secondary);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+}
+
+.confirmation h3 {
+  margin-top: 15px;
+}
+
+.confirmationText {
+  line-height: 1.6;
+}
+
+.summary {
+  margin: 30px 0 22px;
+  text-align: left;
+}
+
+.summary div {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.summary dt {
+  color: var(--color-muted);
+}
+
+.summary dd {
+  margin: 0;
+  text-align: right;
+  text-transform: capitalize;
+}
+
+.demoNotice {
+  margin: 24px 0;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.finishButton {
+  min-width: 150px;
+  min-height: 48px;
+  padding: 12px 24px;
+  border: 1px solid var(--color-component);
+  background: var(--color-component);
+  color: var(--color-background);
+  cursor: pointer;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 600px) {
+  .backdrop {
+    align-items: end;
+    padding: 0;
+  }
+
+  .modal {
+    width: 100%;
+    max-height: 92svh;
+  }
+
+  .scrollbarTrack {
+    top: 4svh;
+    bottom: 4svh;
+    right: 5px;
+  }
+
+  .header {
+    padding: 24px 22px 20px;
+  }
+
+  .body {
+    padding: 24px 22px 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader {
+    animation-duration: 2.5s;
+  }
+}
