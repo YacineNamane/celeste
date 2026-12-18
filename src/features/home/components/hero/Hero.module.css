@@ -92,10 +92,128 @@
   letter-spacing: 0.08em;
 }
 
+.intro {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--color-component, #171814);
+  color: var(--color-background, #f8f6f1);
+}
+
+.introTitle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.12em;
+  margin: 0 0 22px;
+  font-family: var(--font-beausite), serif;
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0.32em;
+  line-height: 1.5;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+.introLine {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.2em;
+}
+
+.introWordMask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.introWord {
+  display: inline-block;
+}
+
+.introStar {
+  display: inline-block;
+  color: var(--color-secondary);
+  font-size: 0.85em;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.introStar {
+  display: inline-block;
+  color: var(--color-secondary);
+  font-size: 0.72em;
+  line-height: 1;
+}
+
+.cityPins {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cityPin {
+  position: absolute;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-secondary);
+  font-family: var(--font-beausite), serif;
+  font-size: 19px;
+  font-weight: 300;
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.35));
+}
+
+.cityPin::after {
+  position: absolute;
+  bottom: calc(100% + 9px);
+  left: 50%;
+  padding: 5px 9px;
+  background: rgba(20, 20, 17, 0.78);
+  color: #f8f6f1;
+  content: attr(data-city);
+  font-family: var(--font-beausite), serif;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 5px);
+  transition:
+    opacity 350ms ease,
+    transform 350ms ease;
+}
+
+.cityPin:hover::after,
+.cityPin:focus-visible::after,
+.cityPinActive::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.cityPin:focus-visible {
+  outline: 1px solid var(--color-secondary);
+  outline-offset: 5px;
+}
+
 .scrollIndicator {
   position: absolute;
   z-index: 4;
-  bottom: 0px;
+  bottom: 0;
   left: 50%;
   display: flex;
   flex-direction: column;
@@ -170,6 +288,16 @@
     line-height: 1.7;
   }
 
+  .introTitle {
+    font-size: clamp(38px, 10vw, 64px);
+  }
+
+  .cityPin {
+    width: 30px;
+    height: 30px;
+    font-size: 25px;
+  }
+
   .scrollIndicator {
     bottom: 22px;
     left: 24px;
@@ -191,7 +319,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .socials a {
+  .socials a,
+  .cityPin::after {
     transition: none;
   }
 }

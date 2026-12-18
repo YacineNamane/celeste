@@ -1,12 +1,13 @@
 .menu-page {
   min-height: 100vh;
   background: var(--color-background);
+  padding-top: 140px;
 }
 
 .menu-header {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 45px 40px 40px;
+  padding: 40px 40px 0px;
   text-align: center;
 }
 

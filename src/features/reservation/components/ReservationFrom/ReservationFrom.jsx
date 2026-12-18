@@ -20,7 +20,7 @@ export default function ReservationFrom() {
         preload="metadata"
         aria-hidden="true"
       >
-        <source src="/videos/herov4.mp4" type="video/mp4" />
+        <source src="/videos/table.mp4" type="video/mp4" />
       </video>
 
       <div className={styles.overlay} />
