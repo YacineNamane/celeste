@@ -150,7 +150,8 @@ export default function Navbar() {
     <>
       <header className={headerClasses} style={{ "--nav-color": navColor }}>
         <Link href="/" className={styles.logo}>
-          CÉLESTE
+          <img src="/images/Logo.png" alt="" className={styles.logoMark} />
+          <span>CÉLESTE</span>
         </Link>
 
         <nav
