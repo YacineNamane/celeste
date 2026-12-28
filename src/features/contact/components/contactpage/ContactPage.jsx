@@ -248,7 +248,7 @@ export default function ContactPage() {
 
             <div className={styles.information}>
               <div className={styles.informationHeader}>
-                <span>03 — GET IN TOUCH</span>
+                <span>/GET IN TOUCH</span>
                 <span>WE WOULD LOVE TO HEAR FROM YOU</span>
               </div>
 

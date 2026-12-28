@@ -22,19 +22,15 @@ const cities = [
 ];
 
 const socialLinks = [
-  {
-    label: "Instagram",
-    href: "https://www.instagram.com/",
-  },
-  {
-    label: "TikTok",
-    href: "https://www.tiktok.com/",
-  },
-  {
-    label: "Deliveroo",
-    href: "https://deliveroo.fr/",
-  },
+  { label: "Instagram", href: "https://www.instagram.com/" },
+  { label: "TikTok", href: "https://www.tiktok.com/" },
+  { label: "Deliveroo", href: "https://deliveroo.fr/" },
 ];
+
+const flashTransition = {
+  duration: 0.48,
+  ease: [0.22, 1, 0.36, 1],
+};
 
 export default function Hero() {
   const shouldReduceMotion = useReducedMotion();
@@ -42,6 +38,7 @@ export default function Hero() {
   const [sessionReady, setSessionReady] = useState(false);
   const [showIntro, setShowIntro] = useState(false);
   const [activeCity, setActiveCity] = useState(null);
+  const [scratchLetters, setScratchLetters] = useState([]);
 
   useEffect(() => {
     const alreadyPlayed = sessionStorage.getItem(SESSION_KEY);
@@ -51,10 +48,13 @@ export default function Hero() {
       setShowIntro(true);
     }
 
+    const letters = [0, 1, 2, 3, 4, 5, 6];
+    const shuffled = [...letters].sort(() => Math.random() - 0.5);
+
+    setScratchLetters(shuffled.slice(0, 3));
     setSessionReady(true);
   }, []);
 
-  // Informe la navbar de l'état du loading.
   useEffect(() => {
     if (!sessionReady) return;
 
@@ -136,81 +136,95 @@ export default function Hero() {
                 transition: { duration: 0.65, ease: "easeInOut" },
               }}
             >
-              <motion.div
-                className={styles.introTitle}
-                initial="hidden"
-                animate="visible"
-              >
-                <div className={styles.introLine}>
-                  <span className={styles.introWordMask}>
+              <div className={styles.introComposition}>
+                <div className={styles.introStars}>
+                  {cities.map((city) => (
                     <motion.span
-                      className={styles.introWord}
-                      initial={{ y: "-100%" }}
-                      animate={{ y: "0%" }}
+                      key={city.id}
+                      layoutId={`celeste-star-${city.id}`}
+                      className={styles.introStar}
                       transition={{
-                        duration: shouldReduceMotion ? 0 : 1,
-                        delay: 0.12,
-                        ease: [0.22, 1, 0.36, 1],
+                        layout: {
+                          duration: shouldReduceMotion ? 0 : 1.4,
+                          ease: [0.22, 1, 0.36, 1],
+                        },
                       }}
                     >
-                      Maison
+                      ✧
                     </motion.span>
-                  </span>
-
-                  <div className={styles.introStars}>
-                    {cities.slice(0, 2).map((city) => (
-                      <motion.span
-                        key={city.id}
-                        layoutId={`celeste-star-${city.id}`}
-                        className={styles.introStar}
-                        transition={{
-                          layout: {
-                            duration: shouldReduceMotion ? 0 : 1.4,
-                            ease: [0.22, 1, 0.36, 1],
-                          },
-                        }}
-                      >
-                        ✧
-                      </motion.span>
-                    ))}
-                  </div>
+                  ))}
                 </div>
 
-                <div className={styles.introLine}>
-                  <div className={styles.introStars}>
-                    {cities.slice(2).map((city) => (
-                      <motion.span
-                        key={city.id}
-                        layoutId={`celeste-star-${city.id}`}
-                        className={styles.introStar}
-                        transition={{
-                          layout: {
-                            duration: shouldReduceMotion ? 0 : 1.4,
-                            ease: [0.22, 1, 0.36, 1],
-                          },
-                        }}
-                      >
-                        ✧
-                      </motion.span>
-                    ))}
-                  </div>
+                <div className={styles.introWordStage}>
+                  <motion.span
+                    className={styles.introFlashBlack}
+                    initial={{ opacity: 0 }}
+                    animate={
+                      shouldReduceMotion
+                        ? { opacity: 1 }
+                        : { opacity: [0, 1, 1, 0] }
+                    }
+                    transition={{
+                      ...flashTransition,
+                      delay: 0.05,
+                      times: [0, 0.25, 0.7, 1],
+                    }}
+                  >
+                    CÉLESTE
+                  </motion.span>
 
-                  <span className={styles.introWordMask}>
-                    <motion.span
-                      className={styles.introWord}
-                      initial={{ y: "100%" }}
-                      animate={{ y: "0%" }}
-                      transition={{
-                        duration: shouldReduceMotion ? 0 : 1,
-                        delay: 0.28,
-                        ease: [0.22, 1, 0.36, 1],
-                      }}
-                    >
-                      Céleste
-                    </motion.span>
-                  </span>
+                  <motion.span
+                    className={styles.introFlashWhite}
+                    initial={{ opacity: 0 }}
+                    animate={
+                      shouldReduceMotion
+                        ? { opacity: 1 }
+                        : { opacity: [0, 1, 1, 0] }
+                    }
+                    transition={{
+                      ...flashTransition,
+                      delay: 0.38,
+                      times: [0, 0.25, 0.7, 1],
+                    }}
+                  >
+                    CÉLESTE
+                  </motion.span>
+
+                  <motion.span
+                    className={styles.introFlashOutline}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{
+                      duration: shouldReduceMotion ? 0 : 0.55,
+                      ease: [0.22, 1, 0.36, 1],
+                      delay: 0.71,
+                    }}
+                  >
+                    {"CÉLESTE".split("").map((letter, index) => {
+                      const hasScratch = scratchLetters.includes(index);
+
+                      return (
+                        <span
+                          key={`${letter}-${index}`}
+                          className={
+                            hasScratch ? styles.scratchLetter : undefined
+                          }
+                          data-letter={letter}
+                          style={
+                            hasScratch
+                              ? {
+                                  "--scratch-delay": `${index * 0.17}s`,
+                                }
+                              : undefined
+                          }
+                        >
+                          {letter}
+                        </span>
+                      );
+                    })}
+                  </motion.span>
                 </div>
-              </motion.div>
+              </div>
             </motion.div>
           )}
         </AnimatePresence>
@@ -225,10 +239,7 @@ export default function Hero() {
                 className={`${styles.cityPin} ${
                   activeCity === city.id ? styles.cityPinActive : ""
                 }`}
-                style={{
-                  left: city.x,
-                  top: city.y,
-                }}
+                style={{ left: city.x, top: city.y }}
                 data-city={city.name}
                 aria-label={`Maison Céleste — ${city.name}`}
                 aria-pressed={activeCity === city.id}

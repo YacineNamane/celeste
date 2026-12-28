@@ -103,51 +103,106 @@
   color: var(--color-background, #f8f6f1);
 }
 
-.introTitle {
+.introComposition {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.12em;
-  margin: 0 0 22px;
-  font-family: var(--font-beausite), serif;
-  font-size: 20px;
-  font-weight: 400;
-  letter-spacing: 0.32em;
-  line-height: 1.5;
-  white-space: nowrap;
-  text-transform: uppercase;
+  gap: 18px;
+  margin-bottom: 22px;
 }
 
-.introLine {
+.introStars {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: center;
-  gap: 0.2em;
-}
-
-.introWordMask {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: bottom;
-}
-
-.introWord {
-  display: inline-block;
+  gap: 0.55em;
 }
 
 .introStar {
   display: inline-block;
   color: var(--color-secondary);
-  font-size: 0.85em;
+  font-size: 21px;
   font-weight: 300;
   line-height: 1;
 }
 
-.introStar {
+.introWordStage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(30px, 5vw, 65px);
+  font-weight: 900;
+  letter-spacing: -0.075em;
+  line-height: 0.9;
+  white-space: nowrap;
+}
+
+.introWordStage > span {
+  grid-area: 1 / 1;
+  display: block;
+  will-change: opacity;
+}
+
+.introFlashBlack {
+  color: #11120f;
+  -webkit-text-stroke: 0;
+}
+
+.introFlashWhite {
+  color: #f8f6f1;
+  -webkit-text-stroke: 0;
+}
+
+.introFlashOutline {
+  display: inline-flex !important;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1.5px #f8f6f1;
+}
+
+.introFlashOutline > span {
+  position: relative;
   display: inline-block;
-  color: var(--color-secondary);
-  font-size: 0.72em;
-  line-height: 1;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1.5px #f8f6f1;
+}
+
+.scratchLetter {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 55%,
+    rgba(0, 0, 0, 0.75) 72%,
+    rgba(0, 0, 0, 0.25) 88%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 55%,
+    rgba(0, 0, 0, 0.75) 72%,
+    rgba(0, 0, 0, 0.25) 88%,
+    transparent 100%
+  );
+}
+
+@keyframes scratchReveal {
+  0%,
+  12%,
+  100% {
+    opacity: 0;
+  }
+
+  18%,
+  62% {
+    opacity: 1;
+  }
+
+  72% {
+    opacity: 0.65;
+  }
 }
 
 .cityPins {
@@ -288,8 +343,25 @@
     line-height: 1.7;
   }
 
-  .introTitle {
-    font-size: clamp(38px, 10vw, 64px);
+  .introComposition {
+    gap: 14px;
+  }
+
+  .introStars {
+    gap: 0.4em;
+  }
+
+  .introStar {
+    font-size: 17px;
+  }
+
+  .introWordStage {
+    font-size: clamp(26px, 8vw, 48px);
+  }
+
+  .introFlashOutline,
+  .introFlashOutline > span {
+    -webkit-text-stroke-width: 1px;
   }
 
   .cityPin {
@@ -320,7 +392,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .socials a,
-  .cityPin::after {
+  .cityPin::after,
+  .scratchLetter::after {
+    animation: none;
     transition: none;
   }
 }
